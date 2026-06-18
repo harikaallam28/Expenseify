@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expenseify - Spotify Style Expense Tracker</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+<h2>🎵 Expenseify</h2>
+<a href="#dashboard">📊 Dashboard</a>
+<a href="#expense">➕ Add Expense</a>
+<a href="#analytics">📈 Analytics</a>
+<a href="#history">📋 History</a>
+</aside>
+
+<div class="container">
+<h1>🎵 Monthly Expense Tracker</h1>
+
+<div class="dashboard" id="dashboard">
+<div class="card">
+<h3>Monthly Budget</h3>
+<input type="number" id="budgetInput" placeholder="Enter Budget">
+<button onclick="saveBudget()">Save Budget</button>
+<h2 id="budgetAmount">₹20000</h2>
+</div>
+
+<div class="card">
+<h3>Total Expense</h3>
+<h2 id="totalExpense">₹0</h2>
+</div>
+
+<div class="card">
+<h3>Remaining</h3>
+<h2 id="remaining">₹20000</h2>
+</div>
+</div>
+
+<div class="progress-container">
+<div class="progress" id="progressBar"></div>
+</div>
+
+<div class="form-box" id="expense">
+<input type="text" id="title" placeholder="Expense Name">
+
+<select id="category">
+<option>Food</option>
+<option>Travel</option>
+<option>Shopping</option>
+<option>Entertainment</option>
+<option>Others</option>
+</select>
+
+<input type="number" id="amount" placeholder="Amount">
+<input type="datetime-local" id="date">
+<button onclick="addExpense()">Add Expense</button>
+</div>
+
+<div class="analytics-cards" id="analytics">
+<div class="card">
+<h3>Highest Expense</h3>
+<h2 id="highestExpense">₹0</h2>
+</div>
+
+<div class="card">
+<h3>Total Transactions</h3>
+<h2 id="transactions">0</h2>
+</div>
+</div>
+
+<div class="chart-box">
+<canvas id="expenseChart"></canvas>
+</div>
+
+<div class="table-box" id="history">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Date</th>
+<th>Delete</th>
+</tr>
+</thead>
+<tbody id="expenseList"></tbody>
+</table>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
